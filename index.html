@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ELINE · Menú</title>
+<meta name="description" content="Menú ELINE — Alimentos, bebidas y menú infantil. Español / English.">
+<meta name="theme-color" content="#EDCC00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@300;400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#EDCC00; --mustard:#E9A411; --ink:#231F20; --muted:#6b6566; --line:#ece7dc;
+    --peach:#EDB9A6; --sky:#BDD6DE; --lilac:#C9BDD6; --rose:#E5C4CB; --cream:#E7E2CA;
+    --bg:#fff; --fg:var(--ink); --accent:var(--mustard);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:128px}
+  body{margin:0; font-family:'Archivo',system-ui,sans-serif; color:var(--fg); background:var(--bg); -webkit-font-smoothing:antialiased; transition:background .25s}
+  body.t-drinks{--bg:var(--yellow); --accent:var(--ink); --line:rgba(0,0,0,.18); --muted:#3d3700; font-family:'Open Sans',system-ui,sans-serif}
+  body.t-kids{--accent:var(--mustard); font-family:'Open Sans',system-ui,sans-serif}
+  img{max-width:100%; display:block}
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px}
+
+  /* ── Top bar ── */
+  header.top{position:sticky; top:0; z-index:20; background:var(--bg); transition:background .25s}
+  .bar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px 10px; max-width:760px; margin:0 auto}
+  .logo{display:flex; gap:3px; text-decoration:none}
+  .logo span{display:grid; place-items:center; width:30px; height:30px; background:var(--ink); color:#fff; font-family:'Archivo Black',sans-serif; font-size:19px; line-height:1}
+  body.t-drinks .logo span{color:var(--yellow)}
+  body.t-kids .logo span{background:var(--yellow); color:var(--ink)}
+  .lang{display:flex; border:2px solid var(--ink); border-radius:999px; overflow:hidden; font-family:'Archivo',sans-serif; font-weight:700; font-size:13px}
+  .lang button{appearance:none; border:0; background:transparent; color:var(--ink); padding:7px 13px; cursor:pointer; letter-spacing:.04em; font:inherit}
+  .lang button[aria-pressed="true"]{background:var(--ink); color:#fff}
+  body.t-drinks .lang button[aria-pressed="true"]{color:var(--yellow)}
+
+  .tabs{display:flex; max-width:760px; margin:0 auto; padding:0 20px; gap:6px}
+  .tabs a{flex:1; text-align:center; text-decoration:none; color:var(--ink); font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:14px; letter-spacing:.04em; padding:10px 4px; border-bottom:3px solid transparent}
+  .tabs a[aria-current="page"]{border-color:var(--accent)}
+  body.t-food .tabs a[aria-current="page"]{color:var(--mustard)}
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:10px 20px 12px; max-width:760px; margin:0 auto; scrollbar-width:none; border-bottom:1px solid var(--line)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none; text-decoration:none; color:var(--ink); font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line); white-space:nowrap; background:transparent}
+  body.t-food .chips a{border-color:#f1dcae}
+  body.t-drinks .chips a{border-color:rgba(0,0,0,.35)}
+  .chips a.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+
+  /* ── Hero ── */
+  .hero{position:relative; padding:36px 0 18px; overflow:hidden}
+  .hero h1{margin:0; text-transform:uppercase; font-family:'Archivo Black',sans-serif; font-size:clamp(56px,17vw,104px); line-height:.9; letter-spacing:.02em}
+  .veg-key{display:flex!important; width:max-content}
+  .hero p{margin:12px 0 0; max-width:min(30ch,calc(100% - 128px)); color:var(--muted); font-size:15px; line-height:1.45}
+  .hero .art{position:absolute; right:-6px; top:8px; width:min(27vw,130px); opacity:.95}
+  .mxn{display:inline-block; margin-top:12px; font-size:12.5px; font-weight:700; letter-spacing:.02em; padding:5px 10px; border-radius:999px; background:var(--ink); color:#fff}
+  body.t-drinks .mxn{color:var(--yellow)}
+  .veg-key{display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:12.5px; color:var(--muted)}
+
+  /* ── Food sections ── */
+  section.sec{position:relative; padding:34px 0 8px}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:6px}
+  .sec-head h2{margin:0; font-family:'Archivo',sans-serif; font-weight:300; text-transform:uppercase; letter-spacing:.04em; font-size:clamp(34px,9vw,48px); line-height:1; color:var(--mustard)}
+  .sec-head .sub{margin:8px 0 0; font-weight:700; font-size:14px; color:var(--ink)}
+  .sec-head .art{width:86px; flex:none; margin-bottom:-4px}
+  .rule{height:4px; background:var(--mustard); border-radius:4px; width:56px; margin:14px 0 6px}
+
+  .item{display:grid; grid-template-columns:1fr auto; column-gap:16px; padding:15px 0; border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .item h3{margin:0; font-size:17.5px; font-weight:700; line-height:1.25; display:flex; gap:7px; align-items:baseline}
+  .item .price{font-size:17px; font-weight:400; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .item .g{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+  .item p{grid-column:1/-1; margin:5px 0 0; font-size:14px; line-height:1.5; color:var(--muted); max-width:56ch}
+  .opts{grid-column:1/-1; list-style:none; margin:8px 0 0; padding:0}
+  .opts li{display:flex; justify-content:space-between; max-width:300px; font-size:14px; padding:3px 0 3px 16px; position:relative}
+  .opts li::before{content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; background:var(--ink)}
+  .ph{grid-column:1/-1; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; margin:4px 0 12px; background:#f4efe4}
+  .sec-ph{width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:16px; margin:10px 0 8px}
+  .hero-ph{width:100%; aspect-ratio:4/5; max-height:72vh; object-fit:cover; object-position:center 35%; border-radius:18px; margin-top:22px}
+  .veg{width:17px; height:17px; flex:none; transform:translateY(2px); color:var(--mustard)}
+  .xlist{display:grid; grid-template-columns:1fr 1fr; column-gap:28px; margin-top:6px}
+  .xlist div{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:14.5px}
+  @media (max-width:420px){ .xlist{grid-template-columns:1fr} }
+
+  /* ── Drinks ── */
+  body.t-drinks section.sec h2, .d-h{font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase; color:var(--ink); letter-spacing:.02em}
+  body.t-drinks .sec-head h2{font-size:clamp(40px,11vw,58px)}
+  body.t-drinks .rule{background:var(--ink)}
+  body.t-drinks .sec-head .sub{font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em}
+  .d-item{padding:13px 0; border-bottom:1px solid var(--line)}
+  .d-item .top{display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+  .d-item h3{margin:0; font-family:'Anton',sans-serif; font-weight:400; font-size:23px; letter-spacing:.01em; line-height:1.1}
+  .d-item h3 small{font-size:12px; letter-spacing:.03em; margin-left:6px; white-space:nowrap}
+  .d-item p{margin:4px 0 0; font-size:14px; line-height:1.45; max-width:52ch}
+  .d-compact .d-item{padding:9px 0}
+  .d-compact .d-item h3{font-family:'Open Sans',sans-serif; font-weight:700; font-size:15.5px}
+  .d-compact .d-item h3 small{font-weight:400}
+  .d-compact .d-item p{font-size:13px; margin-top:1px}
+  .price-d{font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .grp{margin:18px 0 4px}
+  .grp h4{margin:0 0 4px; font-family:'Anton',sans-serif; font-weight:400; font-size:26px; text-transform:uppercase}
+  .row{display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--line); font-size:14.5px}
+  .grp .note{margin:2px 0 4px; font-size:14px}
+  .wine{padding:11px 0; border-bottom:1px solid var(--line)}
+  .wine .top{display:flex; justify-content:space-between; gap:10px; align-items:baseline}
+  .wine b{font-size:15.5px}
+  .wine .grape{font-size:12.5px; margin-left:4px}
+  .wine .from{display:block; font-size:12px; font-style:italic; opacity:.8; margin-top:2px}
+  .wine .pp{display:flex; gap:18px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .wine .pp span{min-width:44px; text-align:right}
+  .wine-head{display:flex; justify-content:flex-end; gap:18px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding-top:6px}
+  .wine-head span{min-width:44px; text-align:right}
+  .badge{display:inline-block; border:2px solid var(--ink); border-radius:14px; padding:10px 16px; margin-top:10px; font-family:'Anton',sans-serif; text-transform:uppercase; font-size:18px; letter-spacing:.03em}
+  .badge small{display:block; font-family:'Open Sans',sans-serif; font-size:12px; text-transform:none; letter-spacing:0; font-weight:600}
+
+  /* ── Kids ── */
+  .k-hero{text-align:center; padding:28px 0 4px}
+  .k-hero .warn{display:inline-block; font-weight:700; font-size:12.5px; text-transform:uppercase; text-decoration:underline; text-underline-offset:3px}
+  .k-sec{position:relative; text-align:center; padding:34px 0 28px; border-bottom:1px dashed #e9dfc9}
+  .k-sec:last-of-type{border-bottom:0}
+  .k-when{color:var(--mustard); font-weight:700; text-transform:uppercase; font-size:14px; letter-spacing:.03em}
+  .k-sec h2{margin:2px 0 6px; font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(46px,13vw,64px); letter-spacing:.04em; text-transform:uppercase; line-height:1}
+  .k-sec h2 small{font-size:.45em; margin-left:6px}
+  .k-inc{color:var(--mustard); font-weight:700; text-transform:uppercase; font-size:13.5px; max-width:36ch; margin:0 auto 14px; line-height:1.4}
+  .k-item{position:relative; z-index:1; margin:18px auto 0; max-width:30ch}
+  .k-item h3{margin:0; font-family:'Anton',sans-serif; font-weight:400; font-size:24px; line-height:1.1}
+  .k-item h3 small{font-size:15px}
+  .k-item p{margin:4px 0 0; font-size:15px; line-height:1.4}
+  .k-drinks h3{font-family:'Anton',sans-serif; font-weight:400; font-size:38px; text-transform:uppercase; margin:26px 0 4px; letter-spacing:.03em}
+  .k-drinks div{font-family:'Anton',sans-serif; font-size:22px; padding:4px 0}
+  .k-art{position:absolute; z-index:0; pointer-events:none; opacity:.75}
+
+  /* ── Footer ── */
+  footer{margin-top:28px; padding:26px 0 46px; border-top:1px solid var(--line); font-size:12px; line-height:1.55; color:var(--muted)}
+  footer p{margin:0 0 10px}
+  footer .addr{font-weight:700; color:var(--fg)}
+  .totop{position:fixed; right:16px; bottom:18px; width:44px; height:44px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; text-decoration:none; font-size:20px; opacity:0; transform:translateY(10px); transition:.2s; z-index:30}
+  .totop.show{opacity:1; transform:none}
+  body.t-drinks .totop{color:var(--yellow)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body class="t-food">
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#alimentos" aria-label="ELINE"><span>E</span><span>L</span><span>I</span><span>N</span><span>E</span></a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <nav class="chips" id="chips"></nav>
+</header>
+
+<main class="wrap" id="main"></main>
+<div class="wrap"><footer id="foot"></footer></div>
+<a href="#" class="totop" id="totop" aria-label="Arriba / Top">↑</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Zm0 0 8-8"/></symbol>
+</svg>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const M = window.MENU;
+  const UI = {
+    es:{tabs:['Alimentos','Bebidas','Niños'], menu:'Menú', heroP:'Cocina de todo el día en la colonia del Valle. Desayunos hasta la 1:00 p. m., comidas a partir de la 1:00 p. m.',
+        veg:'Opción ovolactovegetariana', mxn:'Precios en pesos mexicanos (MXN $), IVA incluido.', drinksH:'Bebidas', drinksP:'Coctelería de la casa, destilados, vinos mexicanos, café y más.', bottle:'Botella', glass:'Copa',
+        kidsWarn:'Solo para niños de 0 a 12 años. No aplica para adultos.', kidsH:'Menucito',
+        legal:['Algunos de nuestros platillos pueden contener alérgenos como gluten, lácteos, frutos secos, mariscos, entre otros. Consulte con su mesero si tiene alguna restricción alimenticia.',
+               'Precios en pesos mexicanos (MXN), válidos hasta el 31 de diciembre de 2026. Todos los precios incluyen IVA y están sujetos a cambio sin previo aviso. La propina no está incluida y es completamente voluntaria.',
+               'El consumo de alimentos crudos es responsabilidad del cliente, así como el de algunos ingredientes que pueden producir alergias o intolerancias alimentarias. El gramaje de los platillos refleja el producto en crudo.',
+               'Evite el exceso. La venta de bebidas alcohólicas está estrictamente prohibida a menores de 18 años.',
+               'Formas de pago: efectivo, tarjeta de débito y crédito — Mastercard, Visa y American Express. En caso de quejas o denuncias contactar al *03111 o al 555658111.'],
+        addr:'© 2026 ELINE · Pilares 46, Col. del Valle Centro, Benito Juárez, 03100, CDMX.'},
+    en:{tabs:['Food','Drinks','Kids'], menu:'Menu', heroP:'All-day kitchen in Colonia del Valle. Breakfast until 1:00 p.m., lunch & dinner from 1:00 p.m.',
+        veg:'Lacto-ovo vegetarian option', mxn:'Prices in Mexican pesos (MXN $), VAT included.', drinksH:'Drinks', drinksP:'House cocktails, spirits, Mexican wines, coffee and more.', bottle:'Bottle', glass:'Glass',
+        kidsWarn:'Kids ages 0–12 only. Not available for adults.', kidsH:'Kids’ menu',
+        legal:['Some of our dishes may contain allergens such as gluten, dairy, nuts and shellfish, among others. Please let your server know about any dietary restrictions.',
+               'Prices in Mexican pesos (MXN), valid through December 31, 2026. All prices include VAT (IVA) and are subject to change without notice. Tip is not included and is entirely voluntary.',
+               'Consumption of raw foods is the guest’s responsibility, as are ingredients that may cause allergies or food intolerances. Dish weights refer to raw product.',
+               'Please drink responsibly. Sale of alcoholic beverages to anyone under 18 is strictly prohibited.',
+               'We accept cash, debit and credit cards — Mastercard, Visa and American Express. For complaints, call *03111 or 555658111.'],
+        addr:'© 2026 ELINE · Pilares 46, Col. del Valle Centro, Benito Juárez, 03100, Mexico City.'}
+  };
+  const TABS = ['alimentos','bebidas','ninos'];
+  const THEME = {alimentos:'t-food', bebidas:'t-drinks', ninos:'t-kids'};
+  const T = {theme:'#fff'};
+
+  const qs = new URLSearchParams(location.search);
+  let lang = qs.get('lang') || localStorage.getItem('eline-lang') || ((navigator.language||'es').toLowerCase().startsWith('es') ? 'es' : 'en');
+  if(!['es','en'].includes(lang)) lang='es';
+  let tab = TABS.includes(location.hash.slice(1).split('-')[0]) ? location.hash.slice(1).split('-')[0] : 'alimentos';
+
+  const money = p => !p ? '' : String(p).startsWith('$') ? p : String(p).startsWith('+') ? '+ $'+String(p).replace(/^\+\s*/,'') : '$'+p;
+  const L = a => Array.isArray(a) ? a[lang==='es'?0:1] : a;
+  const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const leaf = `<svg class="veg" aria-label="${UI.es.veg}"><use href="#leaf"/></svg>`;
+  const photo = (name, cls, alt='') => name ? `<img class="${cls}" src="img/fotos/${name}.jpg" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : '';
+  const art = (name, cls='art') => name ? `<img class="${cls}" src="img/${name}.svg" alt="" loading="lazy">` : '';
+
+  function foodHTML(){
+    const u = UI[lang];
+    let h = `<div class="hero"><h1>${u.menu}</h1><p>${u.heroP}</p><div class="mxn">${u.mxn}</div><div class="veg-key">${leaf} ${u.veg}</div>${art('chiles')}${photo('eline','hero-ph','ELINE')}</div>`;
+    M.food.forEach((s,i) => {
+      h += `<section class="sec" id="alimentos-${s.id}"><div class="sec-head"><div><h2>${esc(L(s.t))}</h2>${s.s?`<p class="sub">${esc(L(s.s))}</p>`:''}</div>${i>0?art(s.img):''}</div><div class="rule"></div>${photo(s.ph,'sec-ph',L(s.t))}`;
+      if(s.list){
+        h += `<div class="xlist">` + s.items.map(([n,p]) => `<div><span>${esc(L(n))}</span><span>${money(p)}</span></div>`).join('') + `</div>`;
+      } else {
+        h += s.items.map(it => `<article class="item">${photo(it.ph,'ph',L(it.n))}<h3>${it.v?leaf:''}<span>${esc(L(it.n))}${it.g?`<span class="g">${esc(L(it.g))}</span>`:''}</span></h3><span class="price">${money(it.p)}</span>${it.d?`<p>${esc(L(it.d))}</p>`:''}${it.o?`<ul class="opts">${it.o.map(([n,p])=>`<li><span>${esc(L(n))}</span><span>${money(p)}</span></li>`).join('')}</ul>`:''}</article>`).join('');
+      }
+      h += `</section>`;
+    });
+    return h;
+  }
+
+  function drinksHTML(){
+    const u = UI[lang];
+    let h = `<div class="hero"><h1 style="font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase">${u.drinksH}</h1><p>${u.drinksP}</p><div class="mxn">${u.mxn}</div></div>`;
+    M.drinks.forEach(s => {
+      h += `<section class="sec ${s.compact?'d-compact':''}" id="bebidas-${s.id}"><div class="sec-head"><div><h2>${esc(L(s.t))}</h2>${s.s?`<p class="sub">${esc(L(s.s))}</p>`:''}</div></div><div class="rule"></div>${photo(s.ph,'sec-ph',L(s.t))}`;
+      if(s.items) h += s.items.map(it => `<div class="d-item"><div class="top"><h3>${esc(it.n)}<small>${esc(it.m||'')}</small></h3><span class="price-d">${it.p}</span></div><p>${esc(L(it.d))}</p></div>`).join('');
+      if(s.groups) h += s.groups.map(g => `<div class="grp"><div class="top" style="display:flex;justify-content:space-between;align-items:baseline"><h4>${esc(L(g.t))}</h4>${g.p?`<span class="price-d">${g.p}</span>`:''}</div>${g.note?`<p class="note">${esc(L(g.note))}</p>`:''}${(g.items||[]).map(r=>`<div class="row"><span>${esc(lang==='en'&&r[2]?r[2]:r[0])}</span><span class="price-d">${r[1]}</span></div>`).join('')}</div>`).join('');
+      if(s.wines){
+        h += `<div class="badge">${lang==='es'?'Autoridad Sommelier':'Sommelier selection'}<small>Laura Santander</small></div>`;
+        h += s.wines.map(g => `<div class="grp"><div style="display:flex;justify-content:space-between;align-items:flex-end"><h4>${esc(L(g.t))}</h4><div class="wine-head"><span>${u.bottle}</span><span>${u.glass}<br>150 ml</span></div></div>${g.items.map(([n,gr,from,b,c])=>`<div class="wine"><div class="top"><span><b>${esc(n)}</b><span class="grape">${esc(gr)}</span></span><span class="pp"><span>${b}</span><span>${c||'—'}</span></span></div><span class="from">${esc(from)}</span></div>`).join('')}</div>`).join('');
+      }
+      h += `</section>`;
+    });
+    return h;
+  }
+
+  function kidsHTML(){
+    const u = UI[lang];
+    const arts = [
+      [['kid_tocino','left:-6px;top:150px;width:92px'],['kid_pan','left:-4px;bottom:40px;width:96px']],
+      [['kid_tomate','right:-6px;top:140px;width:104px'],['kid_burger','left:-6px;bottom:6px;width:150px']]
+    ];
+    let h = `<div class="k-hero"><h1 style="margin:0 0 10px;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(46px,13vw,72px);text-transform:uppercase;letter-spacing:.04em">${u.kidsH}</h1><span class="warn">${u.kidsWarn}</span><div class="mxn" style="margin-top:10px">${u.mxn}</div></div>`;
+    M.kids.forEach((s,i) => {
+      h += `<section class="k-sec" id="ninos-${i}">${arts[i].map(([n,st])=>`<img class="k-art" src="img/${n}.svg" alt="" style="${st}" loading="lazy">`).join('')}
+        <div class="k-when">${esc(L(s.when))}</div><h2>${esc(L(s.t))}<small>${s.p}</small></h2><p class="k-inc">${esc(L(s.inc))}</p>
+        ${s.items.map(it=>`<div class="k-item"><h3>${esc(L(it.n))}${it.g?` <small>${it.g}</small>`:''}</h3><p>${esc(L(it.d))}</p></div>`).join('')}
+        ${s.drinks?`<div class="k-drinks"><h3>${esc(L(s.drinks.t))}</h3>${s.drinks.items.map(d=>`<div>${esc(L(d))}</div>`).join('')}</div>`:''}
+      </section>`;
+    });
+    return h;
+  }
+
+  function chips(){
+    let list = [];
+    if(tab==='alimentos') list = M.food.map(s=>['alimentos-'+s.id, L(s.t)]);
+    if(tab==='bebidas') list = M.drinks.map(s=>['bebidas-'+s.id, L(s.t)]);
+    if(tab==='ninos') list = M.kids.map((s,i)=>['ninos-'+i, L(s.t)+' '+s.p]);
+    document.getElementById('chips').innerHTML = list.map(([id,t])=>`<a href="#${id}" data-id="${id}">${esc(t)}</a>`).join('');
+  }
+
+  function render(scrollTop){
+    const u = UI[lang];
+    document.documentElement.lang = lang;
+    document.title = `ELINE · ${u.menu}`;
+    document.body.className = THEME[tab];
+    document.querySelector('meta[name=theme-color]').content = tab==='bebidas' ? '#EDCC00' : '#ffffff';
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+    document.getElementById('tabs').innerHTML = TABS.map((t,i)=>`<a href="#${t}" data-tab="${t}" ${t===tab?'aria-current="page"':''}>${u.tabs[i]}</a>`).join('');
+    document.getElementById('main').innerHTML = tab==='alimentos'?foodHTML():tab==='bebidas'?drinksHTML():kidsHTML();
+    document.getElementById('foot').innerHTML = u.legal.map(p=>`<p>${p}</p>`).join('') + `<p class="addr">${u.addr}</p>`;
+    chips();
+    if(scrollTop) window.scrollTo({top:0});
+    spy();
+  }
+
+  document.querySelector('.lang').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    lang = b.dataset.lang; localStorage.setItem('eline-lang', lang);
+    const y = window.scrollY; render(false); window.scrollTo({top:y});
+  });
+  document.getElementById('tabs').addEventListener('click', e=>{
+    const a = e.target.closest('a'); if(!a) return; e.preventDefault();
+    tab = a.dataset.tab; history.replaceState(null,'','#'+tab); render(true);
+  });
+  window.addEventListener('hashchange', ()=>{
+    const t = location.hash.slice(1).split('-')[0];
+    if(TABS.includes(t) && t!==tab){ tab=t; render(false); const el=document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); }
+  });
+
+  function spy(){
+    const secs = [...document.querySelectorAll('#main section[id]')];
+    let cur = secs[0] && secs[0].id;
+    for(const s of secs){ if(s.getBoundingClientRect().top < 150) cur = s.id; }
+    document.querySelectorAll('#chips a').forEach(a=>{
+      const on = a.dataset.id===cur; a.classList.toggle('on', on);
+      if(on){ const c=a.parentNode; const x=a.offsetLeft-(c.clientWidth-a.offsetWidth)/2; if(Math.abs(c.scrollLeft-x)>4) c.scrollTo({left:x,behavior:'smooth'}); }
+    });
+    document.getElementById('totop').classList.toggle('show', window.scrollY > 600);
+  }
+  let ticking=false;
+  window.addEventListener('scroll', ()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{ spy(); ticking=false; }); } }, {passive:true});
+
+  render(false);
+  if(location.hash.includes('-')){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView(),50); }
+})();
+</script>
+</body>
+</html>
